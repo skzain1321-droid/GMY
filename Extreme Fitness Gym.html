@@ -1,0 +1,675 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Extreme Fitness Gym</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+/* Layout: one column app (max 980px). Header with logo, 3 tabs (Report / Members / Reminders), modals for forms.
+   Look: black ground, electric blue accent, italic-serif highlighted words (from the explainer video). Single dark theme by design. */
+:root{
+  --bg:#05070d; --grid:#0b1324; --surface:#0d1220; --ink:#eef2ff; --muted:#8e9abb; --line:#1c2641;
+  --accent:#2f6bff; --accent-text:#7aa2ff; --accent-soft:#11265a; --on-accent:#ffffff;
+  --good:#3ddc97; --good-soft:#0f2e23; --warn:#ffa24a; --warn-soft:#33220e; --bad:#ff5d73; --bad-soft:#391621;
+  --wa:#3ddc97; --wa-soft:#0f2e23; --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.35);
+  --f-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;margin:0;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:28px 28px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:18px 48px;min-height:100%}
+.app{max-width:980px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px;border-radius:6px}
+.hl{font-family:var(--f-serif);font-style:italic;font-weight:400;color:var(--accent-text);background:var(--accent-soft);padding:0 .22em;border-radius:3px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand{min-width:0;display:flex;gap:12px;align-items:center}
+.logo{flex:0 0 auto;width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#3b78ff,#0f36a8);color:#fff;font-weight:800;font-size:18px;display:grid;place-items:center;letter-spacing:-.02em;box-shadow:0 4px 18px rgba(47,107,255,.4)}
+.brand h1{margin:2px 0 0;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.top-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);
+  padding:9px 14px;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;color:var(--ink);line-height:1.2;min-height:38px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.12)}
+.btn.wa{background:var(--wa-soft);border-color:transparent;color:var(--wa)}
+.btn.wa:hover{border-color:var(--wa)}
+.btn.danger{color:var(--bad)}
+.btn.danger.solid{background:var(--bad);border-color:var(--bad);color:#14040a}
+.btn.sm{padding:6px 10px;font-size:13px;min-height:32px;border-radius:8px}
+
+.tabs{display:flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:18px;box-shadow:var(--shadow)}
+.tab{flex:1;border:0;background:transparent;padding:10px 8px;border-radius:9px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;gap:6px;justify-content:center;align-items:center;min-width:0}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.badge{background:var(--bad);color:#14040a;border-radius:99px;font-size:11px;padding:1px 7px;font-weight:800}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px}
+.sec-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.sec-title h2{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.stack{display:flex;flex-direction:column;gap:16px}
+.banner{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;background:var(--warn-soft);color:var(--warn);border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:500}
+.banner.blue{background:var(--accent-soft);color:var(--accent-text)}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 14px 12px;text-align:left;cursor:pointer;min-width:0}
+.tile:hover{border-color:var(--accent)}
+.tile b{display:block;font-size:38px;line-height:1.05;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;color:var(--muted);font-weight:600}
+.tile.active b{color:var(--good)} .tile.expiring b{color:var(--warn)} .tile.pending b{color:var(--bad)} .tile.expired b{color:var(--muted)}
+.money{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.money div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.money b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.money span{font-size:12.5px;color:var(--muted);font-weight:600}
+
+.chart-wrap{overflow-x:auto}
+.chart{width:100%;height:auto;display:block;min-width:300px}
+.chart text{fill:var(--muted);font-family:var(--f-body);font-size:10px}
+.chart .val{fill:var(--ink);font-weight:700}
+.chart .grid{stroke:var(--line);stroke-width:1}
+
+.report-text{font-family:var(--f-body);white-space:pre-wrap;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;font-size:14px;margin:0 0 12px;overflow-wrap:anywhere}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.input,.select,.textarea{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:42px}
+.input:focus,.select:focus,.textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.textarea{min-height:92px;resize:vertical;font-size:14px}
+.toolbar .search{flex:1 1 200px;min-width:0}
+.toolbar .sel{flex:0 0 auto;width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.row{display:grid;grid-template-columns:40px minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,.9fr) auto;
+  grid-template-areas:"av who plan exp st act";gap:8px 14px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.av{grid-area:av;width:40px;height:40px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);display:grid;place-items:center;font-weight:700}
+.who{grid-area:who;min-width:0}.plan{grid-area:plan;min-width:0}.exp{grid-area:exp;min-width:0}.st{grid-area:st;min-width:0}.act{grid-area:act}
+.who b,.plan,.exp{display:block;font-weight:600;overflow-wrap:anywhere}
+.who span,.plan span,.exp span{display:block;font-size:12.5px;font-weight:500;color:var(--muted)}
+.exp span.warn{color:var(--warn)} .exp span.bad{color:var(--bad)}
+.act{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.pill.active{background:var(--good-soft);color:var(--good)} .pill.expiring{background:var(--warn-soft);color:var(--warn)}
+.pill.pending{background:var(--bad-soft);color:var(--bad)} .pill.expired{background:var(--line);color:var(--muted)}
+.due{display:block;font-size:12.5px;color:var(--bad);font-weight:600;margin-top:3px}
+.confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:600;color:var(--bad);font-size:13.5px}
+.empty{padding:34px 16px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+@media (max-width:760px){
+  .row{grid-template-columns:40px minmax(0,1fr) auto;grid-template-areas:"av who st" ". plan exp" "act act act"}
+  .exp{text-align:right}.st{text-align:right}.act{justify-content:flex-start}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .money{grid-template-columns:1fr}
+  .brand h1{font-size:20px}
+}
+
+.rem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding:14px;border-bottom:1px solid var(--line);align-items:start}
+.rem:last-child{border-bottom:0}
+.rem h3{margin:0;font-size:15px;font-weight:700}
+.rem pre{margin:8px 0 0;white-space:pre-wrap;font-family:var(--f-body);font-size:13.5px;background:var(--bg);border-radius:10px;padding:10px 12px;color:var(--ink);overflow-wrap:anywhere}
+.kind{font-size:12px;font-weight:700;margin-left:8px}
+.kind.warn{color:var(--warn)} .kind.bad{color:var(--bad)}
+.sent{color:var(--good);font-size:13px;font-weight:700}
+.rem .side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+@media (max-width:760px){.rem{grid-template-columns:1fr}.rem .side{align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+
+.overlay{position:fixed;inset:0;background:rgba(0,2,10,.72);display:flex;align-items:flex-start;justify-content:center;z-index:50;overflow-y:auto;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:100%;max-width:520px;margin:auto;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal.wide{max-width:680px}
+.modal h2{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-.01em}
+.modal .sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fgrid .full{grid-column:1/-1}
+@media (max-width:480px){.fgrid{grid-template-columns:1fr}}
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);min-width:0}
+label.f .input,label.f .select,label.f .textarea{margin-top:5px;color:var(--ink)}
+.err{color:var(--bad);font-size:13.5px;font-weight:600;min-height:20px;margin:10px 0 0}
+.m-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:14px}
+.m-actions.left{justify-content:flex-start}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.plan-edit{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1fr);gap:8px;margin-bottom:8px}
+hr.sep{border:0;border-top:1px solid var(--line);margin:16px 0}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px}
+.status-line{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:0 0 6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:0 0 auto}.dot.ok{background:var(--good)}.dot.no{background:var(--warn)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;
+  font-weight:600;font-size:14px;z-index:80;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 32px);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.toast button{background:transparent;border:0;color:#2f6bff;font-weight:800;cursor:pointer;padding:0}
+@media (prefers-reduced-motion:no-preference){.modal{animation:pop .16s ease-out}@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}}
+.foot{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted)}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" id="logo" aria-hidden="true">EF</div>
+      <div style="min-width:0">
+        <div class="eyebrow">Membership manager</div>
+        <h1 id="gymTitle"></h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn primary" data-action="new" id="btnNew">+ New member</button>
+      <button class="btn" data-action="install" id="btnInstall" hidden>Install app</button>
+      <button class="btn" data-action="settings">Settings</button>
+      <button class="btn" data-action="backup">Backup</button>
+    </div>
+  </header>
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab" role="tab" data-action="tab" data-tab="report" id="tab-report">Report</button>
+    <button class="tab" role="tab" data-action="tab" data-tab="members" id="tab-members">Members</button>
+    <button class="tab" role="tab" data-action="tab" data-tab="reminders" id="tab-reminders">Reminders</button>
+  </nav>
+  <main id="view"></main>
+  <div class="foot">
+    <span id="footBackup"></span>
+    <span id="footDate"></span>
+  </div>
+</div>
+<div id="modal"></div>
+<div id="toast" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var pad=function(n){return String(n).padStart(2,'0')};
+var iso=function(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+var today=function(){return iso(new Date())};
+var parse=function(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12)};
+var dayDiff=function(a,b){return Math.round((parse(b)-parse(a))/864e5)};
+var addDays=function(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+var addMonths=function(s,n){var d=parse(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);
+  var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return iso(d)};
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var fmtDate=function(s){var d=parse(s);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()};
+var money=function(n){return '₹'+Number(n||0).toLocaleString('en-IN')};
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
+var isDate=function(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(parse(s))};
+var plural=function(n,w){return n+' '+w+(n===1?'':'s')};
+
+/* ---------- state & storage ---------- */
+var KEY='extreme-fitness-gym-v1';
+var DEF_TPL={
+  expiry:"Hi {name} 👋\nYour {gym} membership expires {when} ({expiry}).\nRenew for ₹{fee} and keep your streak going 💪\n— {gym}",
+  expired:"Hi {name}, your {plan} membership expired {ago} ({expiry}).\nCome back and renew for ₹{fee} 💪\n— {gym}",
+  due:"Hi {name} 👋\nYou have ₹{due} pending at {gym}. Please clear it at your earliest convenience 🙏\n— {gym}"
+};
+function defaultCfg(){return {gym:'Extreme Fitness Gym',owner:'',cc:'91',remindDays:2,window:7,lastBackup:'',
+  plans:[{id:'m1',name:'Monthly',months:1,fee:1500},{id:'q3',name:'Quarterly',months:3,fee:4000},{id:'h6',name:'Half-yearly',months:6,fee:7000},{id:'y12',name:'Yearly',months:12,fee:12000}],
+  tpl:{expiry:DEF_TPL.expiry,expired:DEF_TPL.expired,due:DEF_TPL.due}}}
+function seed(){
+  var t=today(),cfg=defaultCfg(),P=function(n){return cfg.plans.filter(function(p){return p.name===n})[0]};
+  var i=0;
+  function mk(name,plan,off,paid){i++;var p=P(plan),expiry=addDays(t,off),start=addMonths(expiry,-p.months);
+    return {id:uid(),name:name,phone:'90000000'+pad(i),plan:plan,start:start,expiry:expiry,fee:p.fee,paid:paid,
+      payments:paid?[{d:start,a:paid}]:[],remindedOn:null,sample:true}}
+  var rows=[mk('Amit Sharma','Monthly',20,1500),mk('Neha Verma','Quarterly',2,4000),mk('Vikas Yadav','Monthly',1,0),
+    mk('Pooja Singh','Yearly',100,12000),mk('Ravi Kumar','Quarterly',-4,0),mk('Sonu Gupta','Monthly',15,700),
+    mk('Kiran Patel','Quarterly',0,4000),mk('Deepak Mehta','Monthly',5,1500),mk('Meena Joshi','Half-yearly',60,7000)];
+  rows.push({id:uid(),name:'Rohit Das',phone:'9000000010',plan:'Monthly',start:t,expiry:addMonths(t,1),fee:1500,paid:1500,
+    payments:[{d:t,a:1500}],remindedOn:null,sample:true});
+  return {cfg:cfg,members:rows}}
+function valid(o){return o&&o.cfg&&Array.isArray(o.members)&&Array.isArray(o.cfg.plans)&&o.cfg.tpl&&o.members.every(function(m){return m&&m.id&&m.name&&isDate(m.expiry)})}
+
+/* Data is written to two independent browser stores (localStorage + IndexedDB).
+   On start, if one is empty or cleared, it is restored from the other. */
+function lsGet(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(valid(o))return o}}catch(e){}return null}
+function lsSet(j){try{localStorage.setItem(KEY,j);return true}catch(e){return false}}
+function idbOpen(){return new Promise(function(res,rej){try{var r=indexedDB.open('extreme-gym-db',1);
+  r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}})}
+function idbGet(){return idbOpen().then(function(db){return new Promise(function(res){var q=db.transaction('kv').objectStore('kv').get(KEY);
+  q.onsuccess=function(){res(q.result||null)};q.onerror=function(){res(null)}})}).catch(function(){return null})}
+function idbSet(j){return idbOpen().then(function(db){return new Promise(function(res){var tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(j,KEY);
+  tx.oncomplete=function(){res(true)};tx.onerror=function(){res(false)}})}).catch(function(){return false})}
+var S=null,persisted=null;
+function save(){var j=JSON.stringify(S);lsSet(j);idbSet(j)}
+function askPersist(){try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){persisted=ok;})}}catch(e){}}
+
+var ui={tab:'report',filter:'all',q:'',sort:'expiry',modal:null,confirmDel:null,lastDeleted:null};
+
+/* ---------- business logic ---------- */
+var plan=function(name){return S.cfg.plans.filter(function(p){return p.name===name})[0]};
+var dueOf=function(m){return Math.max(0,(m.fee||0)-(m.paid||0))};
+var daysLeft=function(m){return dayDiff(today(),m.expiry)};
+function status(m){var d=daysLeft(m);
+  if(d<0)return 'expired'; if(dueOf(m)>0)return 'pending'; if(d<=S.cfg.window)return 'expiring'; return 'active'}
+var LABEL={active:'Active',expiring:'Expiring',pending:'Pending',expired:'Expired'};
+function daysText(m){var d=daysLeft(m);
+  if(d>1)return plural(d,'day')+' left'; if(d===1)return 'Expires tomorrow'; if(d===0)return 'Expires today';
+  if(d===-1)return 'Expired yesterday'; return 'Expired '+plural(-d,'day')+' ago'}
+function normPhone(p){return String(p||'').replace(/\D/g,'')}
+function waNum(p){var d=normPhone(p);if(d.length===10)return S.cfg.cc+d;if(d.length===11&&d[0]==='0')return S.cfg.cc+d.slice(1);return d}
+function fmtPhone(p){var d=normPhone(p);return d.length===10?d.slice(0,5)+' '+d.slice(5):d}
+function reminderKind(m){var d=daysLeft(m);
+  if(d<0&&d>=-30)return 'expired';
+  if(d>=0&&d<=S.cfg.remindDays)return 'expiry';
+  if(d>=0&&dueOf(m)>0)return 'due';
+  return null}
+function messageFor(m,kind){
+  var d=daysLeft(m);kind=kind||reminderKind(m)||(d<0?'expired':(dueOf(m)>0?'due':'expiry'));
+  var pl=plan(m.plan),when=d===0?'today':(d===1?'tomorrow':'in '+plural(d,'day')),ago=plural(Math.abs(d),'day')+' ago';
+  var vars={name:m.name.split(' ')[0],plan:m.plan,expiry:fmtDate(m.expiry),when:when,ago:ago,fee:pl?pl.fee:m.fee,due:dueOf(m),gym:S.cfg.gym};
+  return S.cfg.tpl[kind].replace(/\{(\w+)\}/g,function(x,k){return k in vars?vars[k]:x})}
+function waLink(num,text){return 'https://wa.me/'+num+'?text='+encodeURIComponent(text)}
+function counts(){var c={all:S.members.length,active:0,expiring:0,pending:0,expired:0};S.members.forEach(function(m){c[status(m)]++});return c}
+function collected(prefix){var s=0;S.members.forEach(function(m){(m.payments||[]).forEach(function(p){if(p.d.indexOf(prefix)===0)s+=p.a})});return s}
+function totalDue(){return S.members.reduce(function(s,m){return s+dueOf(m)},0)}
+function queue(){return S.members.map(function(m){return {m:m,kind:reminderKind(m)}}).filter(function(x){return x.kind})
+  .sort(function(a,b){return daysLeft(a.m)-daysLeft(b.m)})}
+function reportText(){
+  var c=counts(),t=today(),exp=S.members.filter(function(m){return daysLeft(m)===0}).map(function(m){return m.name});
+  var soon=S.members.filter(function(m){var d=daysLeft(m);return d>0&&d<=S.cfg.remindDays}).map(function(m){return m.name+' ('+daysLeft(m)+'d)'});
+  var L=['📊 '+S.cfg.gym+' — Daily report ('+fmtDate(t)+')','',
+    '✅ Active: '+c.active,'⏳ Expiring (within '+S.cfg.window+' days): '+c.expiring,'💸 Pending: '+c.pending,'❌ Expired: '+c.expired,'',
+    "Today's collection: "+money(collected(t)),'Pending dues: '+money(totalDue())];
+  if(exp.length)L.push('','Expiring today: '+exp.join(', '));
+  if(soon.length)L.push('Expiring soon: '+soon.join(', '));
+  return L.join('\n')}
+function initials(){var w=S.cfg.gym.trim().split(/\s+/).filter(Boolean);return ((w[0]||'G')[0]+(w[1]?w[1][0]:'')).toUpperCase()}
+function needsBackup(){var real=S.members.some(function(m){return !m.sample});if(!real)return false;
+  var lb=S.cfg.lastBackup;return !lb||dayDiff(lb,today())>=7}
+
+/* ---------- toast & clipboard ---------- */
+var toastTimer;
+function toast(msg,undo){var el=$('#toast');el.innerHTML='<div class="toast"><span>'+esc(msg)+'</span>'+(undo?'<button data-action="undo">Undo</button>':'')+'</div>';
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.innerHTML=''},undo?6000:3000)}
+function copy(text,label){
+  function fb(){try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    var ok=document.execCommand('copy');document.body.removeChild(ta);toast(ok?(label||'Copied'):'Could not copy. Select the text and copy it manually.')}catch(e){toast('Could not copy. Select the text and copy it manually.')}}
+  try{navigator.clipboard.writeText(text).then(function(){toast(label||'Copied')},fb)}catch(e){fb()}}
+
+/* ---------- views ---------- */
+function pill(s){return '<span class="pill '+s+'">'+LABEL[s]+'</span>'}
+
+function chartSVG(){
+  var t=today(),N=14,data=[];
+  for(var i=0;i<N;i++){var d=addDays(t,i);data.push({d:d,c:S.members.filter(function(m){return m.expiry===d}).length})}
+  var max=Math.max.apply(null,data.map(function(x){return x.c}));
+  var step=Math.max(1,Math.ceil(Math.max(3,max)/4)),yMax=step*Math.ceil(Math.max(3,max)/step);
+  var W=360,H=190,l=24,r=6,tp=16,b=26,pw=W-l-r,ph=H-tp-b,slot=pw/N,bw=slot*.62;
+  var y=function(v){return tp+ph-(v/yMax)*ph};
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Members expiring in the next 14 days">';
+  for(var v=0;v<=yMax;v+=step){s+='<line class="grid" x1="'+l+'" x2="'+(W-r)+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(l-6)+'" y="'+(y(v)+3)+'" text-anchor="end">'+v+'</text>'}
+  data.forEach(function(x,i){var cx=l+slot*i+slot/2,bh=(x.c/yMax)*ph,dn=parse(x.d).getDate();
+    s+='<g><title>'+fmtDate(x.d)+': '+x.c+' expiring</title>';
+    if(x.c>0){s+='<rect x="'+(cx-bw/2)+'" y="'+(y(x.c))+'" width="'+bw+'" height="'+bh+'" rx="3" fill="var(--accent)" fill-opacity="'+(i===0?1:.45)+'"/><text class="val" x="'+cx+'" y="'+(y(x.c)-4)+'" text-anchor="middle">'+x.c+'</text>'}
+    else{s+='<rect x="'+(cx-bw/2)+'" y="'+(tp+ph-2)+'" width="'+bw+'" height="2" rx="1" fill="var(--line)"/>'}
+    s+='<text x="'+cx+'" y="'+(H-9)+'" text-anchor="middle"'+(i===0?' class="val"':'')+'>'+(i===0?'Today':dn)+'</text></g>'});
+  return s+'</svg>'}
+
+function viewReport(){
+  var c=counts(),t=today(),q=queue(),sample=S.members.some(function(m){return m.sample});
+  var unsent=q.filter(function(x){return x.m.remindedOn!==t}).length;
+  var owner=normPhone(S.cfg.owner);
+  var ownerBtn=owner?'<a class="btn wa" target="_blank" rel="noopener" href="'+esc(waLink(waNum(owner),reportText()))+'">Send to owner on WhatsApp</a>'
+    :'<button class="btn" data-action="settings">Set owner number</button>';
+  return '<div class="stack">'+
+    (sample?'<div class="banner"><span>These are sample members with fake numbers. Remove them before adding your own data.</span><button class="btn sm" data-action="clear-sample">Remove samples</button></div>':'')+
+    (needsBackup()?'<div class="banner blue"><span>'+(S.cfg.lastBackup?'Your last backup was '+plural(dayDiff(S.cfg.lastBackup,t),'day')+' ago.':'You have not saved a backup yet.')+' Save one so your data is safe if the phone is lost.</span><button class="btn sm primary" data-action="backup">Back up now</button></div>':'')+
+    '<div><div class="sec-title"><h2>Today’s <span class="hl">report</span></h2><span class="muted num">'+esc(fmtDate(t))+'</span></div>'+
+    '<div class="tiles">'+['active','expiring','pending','expired'].map(function(k){
+      return '<button class="tile '+k+'" data-action="goto-filter" data-filter="'+k+'"><b>'+c[k]+'</b><span>'+LABEL[k]+'</span></button>'}).join('')+'</div></div>'+
+    '<div class="money"><div><b>'+money(collected(t))+'</b><span>Today’s collection</span></div><div><b>'+money(collected(t.slice(0,7)))+'</b><span>This month’s collection</span></div><div><b>'+money(totalDue())+'</b><span>Total pending dues</span></div></div>'+
+    '<div class="card"><div class="sec-title"><h2>Expiring in the next 14 days</h2><span class="muted" style="font-size:13px">Starting today</span></div><div class="chart-wrap">'+chartSVG()+'</div></div>'+
+    '<div class="card"><div class="sec-title"><h2>WhatsApp <span class="hl">reminders</span></h2></div>'+
+      '<p style="margin:0 0 12px">'+(q.length?'<b>'+plural(q.length,'member')+'</b> '+(q.length===1?'needs':'need')+' a reminder, <b>'+unsent+'</b> still to send.':'No reminders needed today.')+'</p>'+
+      '<button class="btn primary" data-action="tab" data-tab="reminders">Open reminders</button></div>'+
+    '<div class="card"><div class="sec-title"><h2>Morning report message</h2></div><pre class="report-text" id="reportText">'+esc(reportText())+'</pre>'+
+      '<div class="top-actions"><button class="btn" data-action="copy-report">Copy</button>'+ownerBtn+'</div>'+
+      '<p class="hint">The report refreshes every time you open the app. A phone app cannot send a message by itself each morning, so tap Copy or WhatsApp once a day.</p></div>'+
+  '</div>'}
+
+function rowHTML(m){
+  var st=status(m),d=daysLeft(m),due=dueOf(m),cls=d<0?'bad':(d<=S.cfg.remindDays?'warn':'');
+  var act;
+  if(ui.confirmDel===m.id){
+    act='<div class="confirm">Delete this member?<button class="btn sm danger solid" data-action="del-yes" data-id="'+m.id+'">Yes, delete</button><button class="btn sm" data-action="del-no">No</button></div>'}
+  else{
+    act='<a class="btn sm wa" data-action="wa" data-id="'+m.id+'" target="_blank" rel="noopener" href="'+esc(waLink(waNum(m.phone),messageFor(m)))+'">WhatsApp</a>'+
+      (due>0?'<button class="btn sm" data-action="pay" data-id="'+m.id+'">Paid</button>':'')+
+      '<button class="btn sm" data-action="renew" data-id="'+m.id+'">Renew</button>'+
+      '<button class="btn sm" data-action="edit" data-id="'+m.id+'">Edit</button>'+
+      '<button class="btn sm danger" data-action="del-ask" data-id="'+m.id+'">Delete</button>'}
+  return '<div class="row"><div class="av">'+esc((m.name.trim()[0]||'?').toUpperCase())+'</div>'+
+    '<div class="who"><b>'+esc(m.name)+(m.sample?' <span class="muted" style="display:inline;font-weight:500;font-size:12px">(sample)</span>':'')+'</b><span class="num">'+esc(fmtPhone(m.phone))+'</span></div>'+
+    '<div class="plan">'+esc(m.plan)+'<span class="num">'+money(m.fee)+'</span></div>'+
+    '<div class="exp num">'+esc(fmtDate(m.expiry))+'<span class="'+cls+'">'+esc(daysText(m))+'</span></div>'+
+    '<div class="st">'+pill(st)+(due>0?'<span class="due num">Due '+money(due)+'</span>':'')+'</div>'+
+    '<div class="act">'+act+'</div></div>'}
+
+function filteredMembers(){
+  var q=ui.q.trim().toLowerCase(),qd=normPhone(ui.q);
+  var arr=S.members.filter(function(m){
+    if(ui.filter!=='all'&&status(m)!==ui.filter)return false;
+    if(!q)return true;
+    return m.name.toLowerCase().indexOf(q)>-1||(qd&&normPhone(m.phone).indexOf(qd)>-1)});
+  arr.sort(function(a,b){
+    if(ui.sort==='name')return a.name.localeCompare(b.name);
+    if(ui.sort==='due')return dueOf(b)-dueOf(a)||daysLeft(a)-daysLeft(b);
+    return daysLeft(a)-daysLeft(b)});
+  return arr}
+function listHTML(){
+  var arr=filteredMembers();
+  if(!S.members.length)return '<div class="list"><div class="empty"><b>No members yet</b>Tap "+ New member" to add your first member, or import a CSV from Backup.</div></div>';
+  if(!arr.length)return '<div class="list"><div class="empty"><b>Nothing found</b>Try a different search or filter.</div></div>';
+  return '<div class="list">'+arr.map(rowHTML).join('')+'</div>'}
+function viewMembers(){
+  var c=counts();
+  var chips=['all','active','expiring','pending','expired'].map(function(k){
+    return '<button class="chip" data-action="filter" data-filter="'+k+'" aria-pressed="'+(ui.filter===k)+'">'+(k==='all'?'All':LABEL[k])+' '+c[k]+'</button>'}).join('');
+  return '<div class="sec-title"><h2>Member <span class="hl">sheet</span></h2></div>'+
+    '<div class="toolbar"><div class="search"><input class="input" id="search" type="search" placeholder="Search by name or number" value="'+esc(ui.q)+'" aria-label="Search members" autocomplete="off"></div>'+
+    '<select class="select sel" id="sort" aria-label="Sort"><option value="expiry"'+(ui.sort==='expiry'?' selected':'')+'>Expiry: soonest first</option><option value="name"'+(ui.sort==='name'?' selected':'')+'>Name A–Z</option><option value="due"'+(ui.sort==='due'?' selected':'')+'>Highest due first</option></select></div>'+
+    '<div class="chips">'+chips+'</div><div id="list">'+listHTML()+'</div>'}
+
+function viewReminders(){
+  var q=queue(),t=today(),unsent=q.filter(function(x){return x.m.remindedOn!==t});
+  var next=unsent[0],head='';
+  if(next){head='<a class="btn primary" data-action="wa" data-id="'+next.m.id+'" target="_blank" rel="noopener" href="'+esc(waLink(waNum(next.m.phone),messageFor(next.m,next.kind)))+'">Send next: '+esc(next.m.name)+' →</a>'}
+  var KT={expiry:'Expiring soon',expired:'Expired',due:'Payment due'};
+  var KC={expiry:'warn',expired:'bad',due:'bad'};
+  var rows=q.map(function(x){var m=x.m,sent=m.remindedOn===t;
+    return '<div class="rem"><div><h3>'+esc(m.name)+'<span class="kind '+KC[x.kind]+'">'+KT[x.kind]+'</span></h3>'+
+      '<div class="muted num" style="font-size:13px">'+esc(fmtPhone(m.phone))+' · '+esc(m.plan)+' · '+esc(daysText(m))+(dueOf(m)>0?' · due '+money(dueOf(m)):'')+'</div>'+
+      '<pre>'+esc(messageFor(m,x.kind))+'</pre></div>'+
+      '<div class="side">'+
+      (sent?'<span class="sent">✓ Sent today</span>':'')+
+      '<a class="btn wa" data-action="wa" data-id="'+m.id+'" target="_blank" rel="noopener" href="'+esc(waLink(waNum(m.phone),messageFor(m,x.kind)))+'">'+(sent?'Send again':'Send on WhatsApp')+'</a>'+
+      '<button class="btn sm" data-action="renew" data-id="'+m.id+'">Renew</button></div></div>'}).join('');
+  return '<div class="sec-title"><h2>Today’s <span class="hl">reminders</span></h2><span class="muted">From '+plural(S.cfg.remindDays,'day')+' before expiry, up to 30 days after</span></div>'+
+    '<div class="card" style="margin-bottom:16px"><p style="margin:0 0 12px">'+(q.length?'<b>'+unsent.length+'</b> to send, <b>'+(q.length-unsent.length)+'</b> sent today.':'No reminders pending. All caught up.')+'</p>'+
+    (head?'<div>'+head+'</div>':'')+
+    '<p class="hint">Each button opens WhatsApp with the message filled in. You still tap Send yourself, because WhatsApp does not let apps send messages without your tap.</p></div>'+
+    (q.length?'<div class="list">'+rows+'</div>':'')}
+
+function render(){
+  $('#gymTitle').textContent=S.cfg.gym;
+  $('#logo').textContent=initials();
+  document.title=S.cfg.gym;
+  $('#footDate').textContent='Today: '+fmtDate(today());
+  $('#footBackup').textContent='Saved on this phone. Last backup: '+(S.cfg.lastBackup?fmtDate(S.cfg.lastBackup):'never');
+  var qn=queue().filter(function(x){return x.m.remindedOn!==today()}).length;
+  [['report','Report'],['members','Members'],['reminders','Reminders']].forEach(function(p){var b=$('#tab-'+p[0]);b.setAttribute('aria-selected',String(ui.tab===p[0]));
+    b.innerHTML=esc(p[1])+(p[0]==='reminders'&&qn?' <span class="badge">'+qn+'</span>':'')});
+  $('#view').innerHTML=ui.tab==='report'?viewReport():ui.tab==='members'?viewMembers():viewReminders();
+  try{if(location.hash.slice(1)!==ui.tab)history.replaceState(null,'','#'+ui.tab)}catch(e){}
+}
+function setTab(t){ui.tab=t;render()}
+
+/* ---------- modals ---------- */
+function planOptions(sel){return S.cfg.plans.map(function(p){return '<option value="'+esc(p.name)+'"'+(p.name===sel?' selected':'')+'>'+esc(p.name)+' ('+money(p.fee)+')</option>'}).join('')}
+function modalShell(title,sub,body,wide){
+  return '<div class="overlay" data-action="overlay"><div class="modal'+(wide?' wide':'')+'" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+sub+'</p>':'')+body+'</div></div>'}
+function openModal(html,focusSel){$('#modal').innerHTML=html;setTimeout(function(){var f=$(focusSel||'#modal input,#modal select,#modal textarea');if(f)f.focus()},30)}
+function closeModal(){ui.modal=null;$('#modal').innerHTML=''}
+function setErr(m){var e=$('#modal .err');if(e)e.textContent=m||''}
+function memberById(id){return S.members.filter(function(x){return x.id===id})[0]}
+
+function memberModal(id){
+  var m=id?memberById(id):null;ui.modal={type:'member',id:id||null};
+  var pl=S.cfg.plans[0],t=today();
+  var v=m||{name:'',phone:'',plan:pl.name,start:t,expiry:addMonths(t,pl.months),fee:pl.fee,paid:pl.fee};
+  var body='<div class="fgrid">'+
+   '<label class="f full">Name<input class="input" id="f-name" value="'+esc(v.name)+'" autocomplete="off"></label>'+
+   '<label class="f full">WhatsApp number (10 digits)<input class="input" id="f-phone" inputmode="tel" value="'+esc(v.phone)+'" placeholder="98765 43210" autocomplete="off"></label>'+
+   '<label class="f">Plan<select class="select" id="f-plan">'+planOptions(v.plan)+(plan(v.plan)?'':'<option selected>'+esc(v.plan)+'</option>')+'</select></label>'+
+   '<label class="f">Start date<input class="input" type="date" id="f-start" value="'+esc(v.start)+'"></label>'+
+   '<label class="f">Expiry date (automatic)<input class="input" type="date" id="f-expiry" value="'+esc(v.expiry)+'"></label>'+
+   '<label class="f">Fee (₹)<input class="input" type="number" min="0" id="f-fee" value="'+v.fee+'"></label>'+
+   '<label class="f full">'+(m?'Total paid so far (₹)':'Amount paid now (₹)')+'<input class="input" type="number" min="0" id="f-paid" data-sync="'+(m?0:1)+'" value="'+(v.paid||0)+'"></label></div>'+
+   '<p class="hint">If the amount paid is less than the fee, the member shows as Pending and gets a payment-due reminder.</p><p class="err" role="alert"></p>'+
+   '<div class="m-actions"><button class="btn" data-action="close">Cancel</button><button class="btn primary" data-action="save-member">'+(m?'Save changes':'Add member')+'</button></div>';
+  openModal(modalShell(m?'Edit member':'New member',m?'':'Pick a plan and the expiry date fills in automatically.',body),'#f-name')}
+
+function saveMember(){
+  var id=ui.modal&&ui.modal.id,name=$('#f-name').value.trim(),ph=normPhone($('#f-phone').value),pn=$('#f-plan').value,
+    st=$('#f-start').value,ex=$('#f-expiry').value,fee=parseFloat($('#f-fee').value),paid=parseFloat($('#f-paid').value||'0');
+  if(!name)return setErr('Enter the member’s name.');
+  if(ph.length<10)return setErr('Enter a WhatsApp number with at least 10 digits.');
+  var dupe=S.members.filter(function(m){return m.id!==id&&normPhone(m.phone).slice(-10)===ph.slice(-10)})[0];
+  if(dupe)return setErr('This number already belongs to '+dupe.name+'.');
+  if(!isDate(st)||!isDate(ex))return setErr('Enter valid start and expiry dates.');
+  if(dayDiff(st,ex)<0)return setErr('Expiry date cannot be before the start date.');
+  if(isNaN(fee)||fee<0)return setErr('Enter a valid fee.');
+  if(isNaN(paid)||paid<0)return setErr('Enter a valid amount paid.');
+  if(paid>fee)return setErr('Amount paid cannot be more than the fee.');
+  var t=today();
+  if(id){var m=memberById(id),delta=paid-(m.paid||0);
+    m.name=name;m.phone=ph;m.plan=pn;m.start=st;m.expiry=ex;m.fee=fee;m.paid=paid;
+    if(delta!==0)(m.payments=m.payments||[]).push({d:t,a:delta});
+    toast(name+' updated')}
+  else{S.members.push({id:uid(),name:name,phone:ph,plan:pn,start:st,expiry:ex,fee:fee,paid:paid,payments:paid?[{d:t,a:paid}]:[],remindedOn:null});
+    toast(name+' added to the sheet')}
+  save();closeModal();render()}
+
+function payModal(id){var m=memberById(id);if(!m)return;ui.modal={type:'pay',id:id};
+  openModal(modalShell('Record payment',esc(m.name)+' · due <b>'+money(dueOf(m))+'</b>',
+    '<label class="f">Amount received (₹)<input class="input" type="number" min="1" id="p-amt" value="'+dueOf(m)+'"></label><p class="err" role="alert"></p>'+
+    '<div class="m-actions"><button class="btn" data-action="close">Cancel</button><button class="btn primary" data-action="save-pay">Mark as paid</button></div>'),'#p-amt')}
+function savePay(){var m=memberById(ui.modal.id),a=parseFloat($('#p-amt').value);
+  if(isNaN(a)||a<=0)return setErr('Enter a valid amount.');
+  if(a>dueOf(m))return setErr('Only '+money(dueOf(m))+' is due.');
+  m.paid=(m.paid||0)+a;(m.payments=m.payments||[]).push({d:today(),a:a});save();closeModal();render();toast(money(a)+' received from '+m.name)}
+
+function renewModal(id){var m=memberById(id);if(!m)return;ui.modal={type:'renew',id:id};
+  var pl=plan(m.plan)||S.cfg.plans[0],start=daysLeft(m)>=0?m.expiry:today(),old=dueOf(m);
+  openModal(modalShell('Renew membership',esc(m.name)+' · currently valid until '+esc(fmtDate(m.expiry)),
+   '<div class="fgrid"><label class="f">Plan<select class="select" id="r-plan">'+planOptions(pl.name)+'</select></label>'+
+   '<label class="f">New start date<input class="input" type="date" id="r-start" value="'+start+'"></label>'+
+   '<label class="f">New expiry date<input class="input" type="date" id="r-expiry" value="'+addMonths(start,pl.months)+'"></label>'+
+   '<label class="f">Fee (₹)<input class="input" type="number" min="0" id="r-fee" value="'+pl.fee+'"></label>'+
+   '<label class="f full">Amount paid now (₹)<input class="input" type="number" min="0" id="r-paid" data-sync="1" value="'+pl.fee+'"></label></div>'+
+   (old>0?'<p class="hint" style="color:var(--bad)">The previous due of '+money(old)+' is added to the new total.</p>':'')+
+   '<p class="hint">If the membership is still running, the new period starts from the old expiry date.</p><p class="err" role="alert"></p>'+
+   '<div class="m-actions"><button class="btn" data-action="close">Cancel</button><button class="btn primary" data-action="save-renew">Renew</button></div>'),'#r-plan')}
+function saveRenew(){var m=memberById(ui.modal.id);
+  var pn=$('#r-plan').value,st=$('#r-start').value,ex=$('#r-expiry').value,fee=parseFloat($('#r-fee').value),paid=parseFloat($('#r-paid').value||'0'),old=dueOf(m);
+  if(!isDate(st)||!isDate(ex)||dayDiff(st,ex)<0)return setErr('Enter valid start and expiry dates.');
+  if(isNaN(fee)||fee<0)return setErr('Enter a valid fee.');
+  var total=fee+old;
+  if(isNaN(paid)||paid<0||paid>total)return setErr('Amount paid must be between 0 and '+money(total)+'.');
+  m.plan=pn;m.start=st;m.expiry=ex;m.fee=total;m.paid=paid;m.remindedOn=null;
+  if(paid)(m.payments=m.payments||[]).push({d:today(),a:paid});
+  save();closeModal();render();toast(m.name+' renewed until '+fmtDate(ex))}
+
+function settingsModal(){ui.modal={type:'settings'};var c=S.cfg;
+  var pe=c.plans.map(function(p,i){return '<div class="plan-edit"><input class="input" id="s-pn-'+i+'" value="'+esc(p.name)+'" aria-label="Plan name"><input class="input" type="number" min="1" max="36" id="s-pm-'+i+'" value="'+p.months+'" aria-label="Months"><input class="input" type="number" min="0" id="s-pf-'+i+'" value="'+p.fee+'" aria-label="Fee"></div>'}).join('');
+  openModal(modalShell('Settings','Gym name, reminder timing, plans and messages.',
+   '<div class="fgrid"><label class="f full">Gym name<input class="input" id="s-gym" value="'+esc(c.gym)+'"></label>'+
+   '<label class="f">Owner WhatsApp (for the report)<input class="input" id="s-owner" inputmode="tel" value="'+esc(c.owner)+'" placeholder="10 digits"></label>'+
+   '<label class="f">Country code<input class="input" id="s-cc" inputmode="numeric" value="'+esc(c.cc)+'"></label>'+
+   '<label class="f">Send reminder this many days before expiry<input class="input" type="number" min="0" max="30" id="s-rd" value="'+c.remindDays+'"></label>'+
+   '<label class="f">Mark as "Expiring" within this many days<input class="input" type="number" min="1" max="60" id="s-win" value="'+c.window+'"></label></div>'+
+   '<hr class="sep"><div class="eyebrow" style="margin-bottom:8px">Plans: name · months · fee</div>'+pe+
+   '<hr class="sep"><div class="eyebrow" style="margin-bottom:6px">Message templates</div><p class="hint" style="margin:0 0 8px">You can use: {name} {plan} {expiry} {when} {ago} {fee} {due} {gym}</p>'+
+   '<label class="f">Membership expiring soon<textarea class="textarea" id="s-t-expiry">'+esc(c.tpl.expiry)+'</textarea></label>'+
+   '<label class="f" style="margin-top:10px">Membership expired<textarea class="textarea" id="s-t-expired">'+esc(c.tpl.expired)+'</textarea></label>'+
+   '<label class="f" style="margin-top:10px">Payment due<textarea class="textarea" id="s-t-due">'+esc(c.tpl.due)+'</textarea></label>'+
+   '<div class="m-actions left"><button class="btn sm" data-action="reset-tpl">Reset templates to default</button></div>'+
+   '<hr class="sep"><button class="btn danger" data-action="wipe">Delete all data</button>'+
+   '<p class="err" role="alert"></p><div class="m-actions"><button class="btn" data-action="close">Cancel</button><button class="btn primary" data-action="save-settings">Save settings</button></div>',true),'#s-gym')}
+function saveSettings(){var c=S.cfg,n=c.plans.length,np=[],names={};
+  var gym=$('#s-gym').value.trim();if(!gym)return setErr('Enter the gym name.');
+  var cc=$('#s-cc').value.replace(/\D/g,'');if(!cc)return setErr('Enter a country code (India is 91).');
+  var rd=parseInt($('#s-rd').value,10),win=parseInt($('#s-win').value,10);
+  if(isNaN(rd)||rd<0||rd>30)return setErr('Reminder days must be between 0 and 30.');
+  if(isNaN(win)||win<1||win>60)return setErr('Expiring window must be between 1 and 60 days.');
+  for(var i=0;i<n;i++){var nm=$('#s-pn-'+i).value.trim(),mo=parseInt($('#s-pm-'+i).value,10),fe=parseFloat($('#s-pf-'+i).value);
+    if(!nm)return setErr('Every plan needs a name.');if(names[nm.toLowerCase()])return setErr('Plan names must be different.');names[nm.toLowerCase()]=1;
+    if(isNaN(mo)||mo<1||mo>36)return setErr('Plan length must be 1 to 36 months.');if(isNaN(fe)||fe<0)return setErr('Enter a valid plan fee.');
+    np.push({id:c.plans[i].id,name:nm,months:mo,fee:fe})}
+  var tpl={expiry:$('#s-t-expiry').value.trim(),expired:$('#s-t-expired').value.trim(),due:$('#s-t-due').value.trim()};
+  if(!tpl.expiry||!tpl.expired||!tpl.due)return setErr('Fill in all three message templates.');
+  var rename={};c.plans.forEach(function(p,i){rename[p.name]=np[i].name});
+  S.members.forEach(function(m){if(rename[m.plan])m.plan=rename[m.plan]});
+  c.gym=gym;c.owner=normPhone($('#s-owner').value);c.cc=cc;c.remindDays=rd;c.window=win;c.plans=np;c.tpl=tpl;
+  save();closeModal();render();toast('Settings saved')}
+
+function csvOut(){var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  return ['name,phone,plan,start,expiry,fee,paid'].concat(S.members.map(function(m){return [m.name,m.phone,m.plan,m.start,m.expiry,m.fee,m.paid].map(q).join(',')})).join('\n')}
+function parseCSV(text){var rows=[],row=[],cur='',q=false;
+  for(var i=0;i<text.length;i++){var ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+    else if(ch==='"')q=true; else if(ch===','){row.push(cur);cur=''}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur);cur='';if(row.some(function(x){return x.trim()}))rows.push(row);row=[]}
+    else cur+=ch}
+  row.push(cur);if(row.some(function(x){return x.trim()}))rows.push(row);return rows}
+function toISO(s){s=(s||'').trim();if(isDate(s))return s;var m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+  if(m){var r=m[3]+'-'+pad(m[2])+'-'+pad(m[1]);return isDate(r)?r:''}return ''}
+function importCSV(text){var rows=parseCSV(text);if(!rows.length)return {err:'The CSV is empty.'};
+  if(/name/i.test(rows[0][0]||''))rows.shift();
+  var added=0,skipped=0,t=today();
+  rows.forEach(function(r){var name=(r[0]||'').trim(),ph=normPhone(r[1]);
+    if(!name||ph.length<10){skipped++;return}
+    if(S.members.some(function(m){return normPhone(m.phone).slice(-10)===ph.slice(-10)})){skipped++;return}
+    var pl=S.cfg.plans.filter(function(p){return p.name.toLowerCase()===(r[2]||'').trim().toLowerCase()})[0]||S.cfg.plans[0];
+    var st=toISO(r[3])||t,ex=toISO(r[4])||addMonths(st,pl.months),fee=parseFloat(r[5]);if(isNaN(fee))fee=pl.fee;
+    var paid=parseFloat(r[6]);if(isNaN(paid))paid=fee;paid=Math.min(Math.max(paid,0),fee);
+    S.members.push({id:uid(),name:name,phone:ph,plan:pl.name,start:st,expiry:ex,fee:fee,paid:paid,payments:paid?[{d:st,a:paid}]:[],remindedOn:null});added++});
+  save();return {added:added,skipped:skipped}}
+
+function markBackup(){S.cfg.lastBackup=today();save();render()}
+function backupFileName(){return 'extreme-fitness-gym-backup-'+today()+'.json'}
+function downloadBackup(json){
+  try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=backupFileName();
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);markBackup();toast('Backup file saved to your Downloads')}
+  catch(e){toast('Could not save the file. Use "Copy backup text" instead.')}}
+function saveBackupFile(){
+  var json=JSON.stringify(S),file=null;
+  try{file=new File([json],backupFileName(),{type:'application/json'})}catch(e){}
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:S.cfg.gym+' backup'}).then(markBackup).catch(function(err){if(!err||err.name!=='AbortError')downloadBackup(json)})}
+  else downloadBackup(json)}
+
+function backupModal(){ui.modal={type:'backup'};
+  var storageLine=persisted===true?'<div class="status-line"><span class="dot ok"></span>Phone storage protection is ON</div>':
+    '<div class="status-line"><span class="dot no"></span>Install the app to your home screen for the strongest storage protection</div>';
+  openModal(modalShell('Backup and import','Your data is stored on this phone, in two places. A backup file keeps it safe even if the phone is lost or reset.',
+   storageLine+'<div class="status-line"><span class="dot '+(S.cfg.lastBackup?'ok':'no')+'"></span>Last backup: '+(S.cfg.lastBackup?esc(fmtDate(S.cfg.lastBackup)):'never')+'</div>'+
+   '<div class="m-actions left"><button class="btn primary" data-action="save-file">Save backup file</button></div>'+
+   '<p class="hint">Tip: choose Google Drive, WhatsApp or Email in the share sheet so the file is stored outside this phone.</p>'+
+   '<hr class="sep"><div class="eyebrow" style="margin-bottom:6px">Restore from a backup file</div>'+
+   '<input class="input" type="file" id="bk-file" accept=".json,application/json" aria-label="Choose backup file">'+
+   '<textarea class="textarea mono" id="bk-json" spellcheck="false" style="margin-top:10px" placeholder="Backup text appears here after you choose a file, or paste it here"></textarea>'+
+   '<div class="m-actions left"><button class="btn sm" data-action="copy-json">Copy backup text</button><button class="btn sm danger" data-action="restore-json">Restore from this text</button></div>'+
+   '<p class="hint">Restoring replaces all current data.</p>'+
+   '<hr class="sep"><div class="eyebrow" style="margin-bottom:6px">Sheet (CSV): export or import</div>'+
+   '<div class="m-actions left" style="margin:0 0 10px"><button class="btn sm" data-action="copy-csv">Copy members as CSV</button></div>'+
+   '<textarea class="textarea mono" id="bk-csv" spellcheck="false" placeholder="name,phone,plan,start,expiry,fee,paid\nAmit Sharma,9876543210,Monthly,2026-11-20,2026-12-20,1500,1500"></textarea>'+
+   '<div class="m-actions left"><button class="btn sm primary" data-action="import-csv">Import CSV</button></div>'+
+   '<p class="hint">Copy rows from Excel or Google Sheets and paste them here. Dates can be 2026-12-20 or 20/12/2026. An empty paid column counts as fully paid. Numbers that already exist are skipped.</p>'+
+   '<p class="err" role="alert"></p><div class="m-actions"><button class="btn primary" data-action="close">Done</button></div>',true),'#bk-csv')}
+
+/* ---------- events ---------- */
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;var b=$('#btnInstall');if(b)b.hidden=false});
+window.addEventListener('appinstalled',function(){deferredInstall=null;var b=$('#btnInstall');if(b)b.hidden=true;askPersist()});
+
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-action]');if(!el)return;
+  var a=el.getAttribute('data-action'),id=el.getAttribute('data-id');
+  if(a==='overlay'){if(e.target===el)closeModal();return}
+  switch(a){
+   case 'tab':setTab(el.getAttribute('data-tab'));break;
+   case 'goto-filter':ui.filter=el.getAttribute('data-filter');ui.q='';ui.tab='members';render();break;
+   case 'filter':ui.filter=el.getAttribute('data-filter');render();break;
+   case 'new':memberModal();break;
+   case 'edit':memberModal(id);break;
+   case 'pay':payModal(id);break;
+   case 'renew':renewModal(id);break;
+   case 'settings':settingsModal();break;
+   case 'backup':backupModal();break;
+   case 'install':if(deferredInstall){deferredInstall.prompt();deferredInstall=null;el.hidden=true}break;
+   case 'close':closeModal();break;
+   case 'save-member':saveMember();break;
+   case 'save-pay':savePay();break;
+   case 'save-renew':saveRenew();break;
+   case 'save-settings':saveSettings();break;
+   case 'save-file':saveBackupFile();break;
+   case 'wa':{ /* the link opens WhatsApp; then record that this member was reminded today */
+     var m=memberById(id);
+     if(m){m.remindedOn=today();save();setTimeout(render,250)}break}
+   case 'del-ask':ui.confirmDel=id;render();break;
+   case 'del-no':ui.confirmDel=null;render();break;
+   case 'del-yes':{var i=S.members.findIndex(function(x){return x.id===id});
+     if(i>-1){ui.lastDeleted={m:S.members[i],i:i};S.members.splice(i,1);save();ui.confirmDel=null;render();toast('Member deleted',true)}break}
+   case 'undo':if(ui.lastDeleted){S.members.splice(ui.lastDeleted.i,0,ui.lastDeleted.m);ui.lastDeleted=null;save();render();toast('Member restored')}break;
+   case 'copy-report':copy(reportText(),'Report copied');break;
+   case 'clear-sample':S.members=S.members.filter(function(m){return !m.sample});save();render();toast('Sample members removed');break;
+   case 'reset-tpl':$('#s-t-expiry').value=DEF_TPL.expiry;$('#s-t-expired').value=DEF_TPL.expired;$('#s-t-due').value=DEF_TPL.due;break;
+   case 'wipe':if(el.dataset.armed){S.members=[];save();closeModal();render();toast('All members deleted')}else{el.dataset.armed='1';el.textContent='Are you sure? Tap again';el.classList.add('solid')}break;
+   case 'copy-json':copy($('#bk-json').value||JSON.stringify(S),'Backup text copied');if(!$('#bk-json').value)markBackup();break;
+   case 'copy-csv':copy(csvOut(),'CSV copied');break;
+   case 'restore-json':{
+     if(!el.dataset.armed){el.dataset.armed='1';el.textContent='Replace all data? Tap again';el.classList.add('solid');break}
+     try{var o=JSON.parse($('#bk-json').value);if(!valid(o))throw 0;
+       S=o;save();closeModal();render();toast('Backup restored')}
+     catch(x){setErr('This is not a valid backup.');el.dataset.armed='';el.textContent='Restore from this text';el.classList.remove('solid')}
+     break}
+   case 'import-csv':{var txt=$('#bk-csv').value;if(!txt.trim())return setErr('Paste your CSV rows first.');
+     var r=importCSV(txt);if(r.err)return setErr(r.err);
+     closeModal();ui.tab='members';render();toast(plural(r.added,'member')+' added'+(r.skipped?', '+r.skipped+' skipped (missing number or duplicate)':''));break}
+  }
+});
+document.addEventListener('input',function(e){
+  var id=e.target.id;
+  if(id==='search'){ui.q=e.target.value;$('#list').innerHTML=listHTML();return}
+  var pre=id&&id.charAt(1)==='-'?id.charAt(0):'';
+  if(pre==='f'||pre==='r'){
+    var P=function(s){return $('#'+pre+'-'+s)};
+    if(id===pre+'-fee'&&P('paid').dataset.sync==='1')P('paid').value=P('fee').value;
+    if(id===pre+'-paid')P('paid').dataset.sync='0';
+  }
+});
+document.addEventListener('change',function(e){
+  var id=e.target.id;
+  if(id==='sort'){ui.sort=e.target.value;$('#list').innerHTML=listHTML();return}
+  if(id==='bk-file'){var f=e.target.files&&e.target.files[0];if(!f)return;var rd=new FileReader();
+    rd.onload=function(){$('#bk-json').value=String(rd.result||'');setErr('');toast('File loaded. Tap "Restore from this text".')};rd.readAsText(f);return}
+  if(id==='f-plan'||id==='r-plan'||id==='f-start'||id==='r-start'){
+    var pre=id.charAt(0),pl=plan($('#'+pre+'-plan').value),st=$('#'+pre+'-start').value;
+    if(pl&&isDate(st)){$('#'+pre+'-expiry').value=addMonths(st,pl.months);
+      if(id===pre+'-plan'){$('#'+pre+'-fee').value=pl.fee;if($('#'+pre+'-paid').dataset.sync==='1')$('#'+pre+'-paid').value=pl.fee}}}
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&ui.modal)closeModal();
+  if(e.key==='Enter'&&ui.modal&&e.target.tagName==='INPUT'&&e.target.type!=='file'){var b=$('#modal .btn.primary[data-action^="save-"]:not([data-action="save-file"])');if(b)b.click()}
+});
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(['report','members','reminders'].indexOf(h)>-1&&h!==ui.tab){ui.tab=h;render()}});
+var lastDay=today();
+setInterval(function(){if(today()!==lastDay){lastDay=today();render()}},30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&!ui.modal){lastDay=today();render()}});
+
+/* ---------- start ---------- */
+function start(){
+  var h0=location.hash.slice(1);if(['report','members','reminders'].indexOf(h0)>-1)ui.tab=h0;
+  save();render();askPersist();
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+}
+var first=lsGet();
+if(first){S=first;start()}
+else{
+  var done=false;
+  var timer=setTimeout(function(){if(!done){done=true;S=seed();start()}},1500);
+  idbGet().then(function(j){if(done)return;done=true;clearTimeout(timer);var o=null;try{o=j?JSON.parse(j):null}catch(e){}
+    S=valid(o)?o:seed();start()});
+}
+})();
+</script>
+
+</body></html>
