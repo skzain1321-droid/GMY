@@ -2,14 +2,15 @@
   "name": "Extreme Fitness Gym",
   "short_name": "Fitness Gym",
   "start_url": "/GMY/",
+  "scope": "/GMY/",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
   "icons": [
     {
-      "src": "https://flaticon.com",
-      "sizes": "512x512",
-      "type": "image/png"
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
