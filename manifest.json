@@ -1,7 +1,7 @@
 {
   "name": "Extreme Fitness Gym",
   "short_name": "Fitness Gym",
-  "start_url": "/GMY/index.html",
+  "start_url": "/GMY/",
   "scope": "/GMY/",
   "display": "standalone",
   "background_color": "#0b1120",
